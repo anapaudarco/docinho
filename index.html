@@ -48,7 +48,7 @@ h2{font-size:clamp(30px,3.8vw,44px);margin:14px 0 12px}
 .btn.branco{background:#fff}
 .btn.vermelho{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
 .btn.vinho{background:var(--vinho);color:var(--creme)}
-.btn svg{width:18px;height:18px}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .acoes{display:flex;gap:12px;flex-wrap:wrap}
 
 /* Lacunas (o que ainda falta colocar) */
@@ -80,14 +80,6 @@ h2{font-size:clamp(30px,3.8vw,44px);margin:14px 0 12px}
 .nome{font-size:clamp(50px,6.6vw,88px);margin:16px 0 10px;letter-spacing:-.03em;line-height:.98}
 .nichos-linha{font-family:var(--serifa);font-style:italic;font-size:21px;color:var(--vermelho)}
 .frase{font-size:16px;margin:14px 0 30px;max-width:500px;color:var(--vinho)}
-.provas{display:flex;gap:14px;margin-bottom:34px;flex-wrap:wrap}
-.prova{position:relative;width:124px;height:124px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;line-height:1.15}
-.prova svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.prova>*:not(svg){position:relative;z-index:1}
-.prova b{font-family:var(--serifa);font-weight:500;font-size:22px;letter-spacing:-.02em}
-.prova span{font-size:12px;font-weight:700;margin-top:3px}
-.prova:nth-child(1){color:var(--vinho)} .prova:nth-child(2){color:var(--creme)} .prova:nth-child(3){color:var(--vinho)}
-.prova:nth-child(1){transform:rotate(-4deg)} .prova:nth-child(3){transform:rotate(5deg)}
 .seta-mao{position:absolute;right:-78px;top:44%;width:120px;height:70px;stroke:var(--vinho);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
 /* Polaroid e fitas */
@@ -191,6 +183,7 @@ h2{font-size:clamp(30px,3.8vw,44px);margin:14px 0 12px}
 .duvida{padding:20px 22px;border-top:2px solid var(--vinho)}
 .duvida:nth-child(-n+2){border-top:0}
 .duvida:nth-child(even){border-left:2px solid var(--vinho)}
+.duvida:nth-child(odd):last-child{grid-column:1/-1}
 .duvida h3{font-size:19px;margin-bottom:6px}
 .duvida p{font-size:14px;color:var(--apoio)}
 
@@ -243,9 +236,6 @@ footer span{font-size:14px}
   .logo{font-size:22px}
   .capa{padding:calc(var(--menu) + 40px) 0 72px}
   .nichos-linha{font-size:18px}
-  .prova{width:104px;height:104px;padding:16px}
-  .prova b{font-size:19px}
-  .provas{gap:6px;justify-content:space-between}
   .acoes .btn{flex:1 1 100%}
   .adesivo,.bilhete{display:none}
   .selo-brilho{left:-10px;top:auto;bottom:-40px;width:128px;height:128px}
@@ -294,7 +284,6 @@ footer span{font-size:14px}
         <h1 class="nome" id="capaNome"></h1>
         <p class="nichos-linha" id="capaNichos"></p>
         <p class="frase" id="capaFrase"></p>
-        <div class="provas" id="capaProvas"></div>
         <div class="acoes">
           <a class="btn" href="#nichos">Ver meus vídeos</a>
           <a class="btn branco" href="#contato">Falar comigo</a>
@@ -622,12 +611,6 @@ function montarCapa() {
   $('#capaEtiqueta').textContent = DADOS.nome;
   $('#capaNichos').textContent = 'UGC creator de ' + DADOS.nichosResumo;
   $('#capaFrase').textContent = DADOS.frase;
-  const cores = ['#F9A27C', '#7A1430', '#F9C9D6'];
-  DADOS.provas.slice(0, 3).forEach((p, i) => {
-    $('#capaProvas').append(el('div', { class: 'prova', html: seloSvg(cores[i], 12) },
-      p.valor ? el('b', { text: p.valor }) : lacunaTexto('preencha', 'b'),
-      el('span', { text: p.rotulo })));
-  });
   colocarFoto($('#capaFoto'), DADOS.fotoCapa,
     'Retrato com rosto, luz natural e ambiente real. Sem selfie: a capa mostra o seu nível.', 'Foto de ' + DADOS.nome, false);
 
@@ -790,12 +773,6 @@ const DADOS = {
   nichosResumo: "beleza, skincare e maquiagem",
   // A frase do que você faz pela marca
   frase: "Crio conteúdos autênticos e estratégicos que conectam marcas e pessoas, apresentando produtos de forma natural, como uma indicação de amiga, despertando confiança e vontade de comprar.",
-  // Os 3 números da capa, cada um num selo ondulado (valor em destaque e texto embaixo)
-  provas: [
-    { valor: "2", rotulo: "nichos que domino" },
-    { valor: "7 a 10", rotulo: "dias de entrega" },
-    { valor: "2", rotulo: "revisões inclusas" }
-  ],
   // Fotos (na pasta midia)
   fotoCapa: "midia/capa.jpg",
   fotoSobre: "midia/sobre.jpg",
@@ -831,10 +808,9 @@ const DADOS = {
   ],
   // As 4 dúvidas do contato (tabelinha 2x2)
   duvidas: [
-    { pergunta: "Onde posso usar o conteúdo?", resposta: "Nas redes sociais da sua marca. Pra usar em anúncio pago, é só somar R$ 150 por 30 dias." },
-    { pergunta: "Por quanto tempo?", resposta: "Nas redes da sua marca, o vídeo pode ficar postado sem prazo. Em anúncio pago, o uso vale por 30 dias e pode ser renovado." },
-    { pergunta: "Tem exclusividade?", resposta: "Não. Posso criar conteúdo para outras marcas do mesmo nicho." },
-    { pergunta: "Qual o prazo?", resposta: "A entrega leva de 7 a 10 dias." }
+    { pergunta: "Onde posso usar o conteúdo?", resposta: "Nas redes sociais da sua marca. O uso em anúncio pago a gente combina em cada projeto." },
+    { pergunta: "Por quanto tempo?", resposta: "Nas redes da sua marca, o vídeo pode ficar postado sem prazo. Em anúncio pago, o tempo é combinado em cada projeto." },
+    { pergunta: "Tem exclusividade?", resposta: "Não. Posso criar conteúdo para outras marcas do mesmo nicho." }
   ]
 };
 </script>
