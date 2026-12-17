@@ -659,7 +659,7 @@ function montarNichos() {
     const atualizar = () => {
       const ok = videos.length - faltando;
       qtd.textContent = ok === 1 ? '1 vídeo' : ok + ' vídeos';
-      minimo.hidden = ok >= 3;
+      minimo.hidden = ok >= (n.minimo ?? 3);
     };
     const pasta = 'midia/nichos/' + slug(n.nome) + '/';
     videos.forEach((v, i) => trilho.append(cardVideo({ ...v, reserva: n.nome + '-' + (i + 1) }, {
@@ -667,7 +667,7 @@ function montarNichos() {
       dica: 'Vídeo vertical de ' + n.nome + ' em .mp4, até 15 MB, na pasta ' + pasta,
       aoFaltar: () => { faltando++; atualizar(); }
     })));
-    for (let i = videos.length; i < 3; i++) {
+    for (let i = videos.length; i < (n.minimo ?? 3); i++) {
       trilho.append(cardVideo({}, { fitaRosa: i % 2 === 1, dica: 'Coloque um vídeo de ' + n.nome + ' em ' + pasta }));
     }
     atualizar();
@@ -770,7 +770,7 @@ const DADOS = {
   // ID do site no Umami (ex.: "1a2b3c4d-..."). Vazio = sem métricas.
   umami: "",
   // Seus nichos numa linha só (vira "UGC creator de ...")
-  nichosResumo: "beleza, skincare e maquiagem",
+  nichosResumo: "beleza, skincare, maquiagem e acessórios",
   // A frase do que você faz pela marca
   frase: "Crio conteúdos autênticos e estratégicos que conectam marcas e pessoas, apresentando produtos de forma natural, como uma indicação de amiga, despertando confiança e vontade de comprar.",
   // Fotos (na pasta midia)
@@ -805,6 +805,9 @@ const DADOS = {
       { titulo: "Medicube Jelly", formato: "Review", video: "midia/nichos/skincare/2.mp4" },
       { titulo: "Simple Organic", formato: "Nativo", video: "midia/nichos/skincare/3.mp4" },
       { titulo: "Garnier Vitamina C", formato: "Review", video: "midia/nichos/skincare/4.mp4" }
+    ] },
+    { nome: "acessórios", minimo: 1, videos: [
+      { titulo: "Joias douradas", formato: "Nativo", video: "midia/nichos/acessorios/1.mp4" }
     ] }
   ],
   // As 4 dúvidas do contato (tabelinha 2x2)
